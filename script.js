@@ -198,8 +198,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!pendingMergeData) return;
 
         const { startPlayer, endPlayer, difficulty } = pendingMergeData;
-        const theme = startPlayer.theme || endPlayer.theme || 'blocks';
-        themeInput.value = theme;
 
         const combinedBlocks = [
             ...startPlayer.boardState.filter(v => v > 0),
@@ -208,7 +206,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // Create a custom game setup function for merged games
         const setupMergedGame = async () => {
-            const config = gameState.initializeGame(difficulty, theme);
+            const config = gameState.initializeGame(difficulty);
             hourglassManager.destroy();
 
             if (difficulty === 'hard') {
@@ -442,7 +440,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             difficultyButtons.forEach(btn => btn.disabled = false);
         }
 
-        const config = gameState.initializeGame(difficulty, theme);
+        const config = gameState.initializeGame(difficulty);
         hourglassManager.destroy();
 
         if (difficulty === 'hard') {
@@ -451,7 +449,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             combinationsContainer.style.display = 'block';
         }
 
-        // Spawn initial blocks without generating images for them yet
+        // Spawn initial blocks
         for (let i = 0; i < config.initialBlocks; i++) {
              const emptyCells = gameState.getEmptyCells();
              if (emptyCells.length > 0) {
